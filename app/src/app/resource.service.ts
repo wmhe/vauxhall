@@ -1,5 +1,5 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { Resource } from './resource';
 
@@ -7,9 +7,9 @@ import { Resource } from './resource';
   providedIn: 'root',
 })
 export class ResourceService {
-  private baseUrl = 'http://localhost:8080/resources';
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) {}
+  private baseUrl = 'http://localhost:8080/resources';
 
   getResources(): Observable<Resource[]> {
     let headers = new HttpHeaders().set(

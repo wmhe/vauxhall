@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../auth.service';
 
@@ -10,12 +10,12 @@ import { AuthService } from '../auth.service';
   styleUrl: './signin.component.css',
 })
 export class SigninComponent {
+  private authService = inject(AuthService);
+
   signInForm = new FormGroup({
     username: new FormControl(''),
     password: new FormControl(''),
   });
-
-  constructor(private authService: AuthService) {}
 
   onSubmit() {
     const username = this.signInForm.value.username;
