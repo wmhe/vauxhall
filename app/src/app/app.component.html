@@ -1,0 +1,36 @@
+<main>
+  <h1>Solomon</h1>
+  <app-signup></app-signup>
+  <app-signin></app-signin>
+  <h2>Resources</h2>
+  <input
+    #resourceInput
+    placeholder="Create"
+    (keyup.enter)="
+      createResource({ id: 1, name: resourceInput.value });
+      resourceInput.value = ''
+    "
+  />
+
+  <button (click)="createResource({ id: 1, name: resourceInput.value })">
+    Create
+  </button>
+
+  <h3>
+    {{ resources.length }}
+    <span> @if (resources.length === 1) { resource } @else { resources } </span>
+  </h3>
+
+  <ul>
+    @for (resource of resources; track resource.id) {
+    <li>
+      <app-resource
+        (update)="updateResource($event)"
+        (delete)="deleteResource($event)"
+        [resource]="resource"
+      ></app-resource>
+    </li>
+    }
+  </ul>
+</main>
+<router-outlet></router-outlet>

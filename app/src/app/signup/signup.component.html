@@ -1,0 +1,6 @@
+<h2>Sign up</h2>
+<form [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
+  <input formControlName="username" />
+  <input formControlName="password" />
+  <button type="submit" [disabled]="!signUpForm.valid">Sign up</button>
+</form>

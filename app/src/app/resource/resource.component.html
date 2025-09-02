@@ -1,0 +1,29 @@
+<div>
+  <label>{{ resource.name }}</label>
+</div>
+
+@if (!editable) {
+<div>
+  <button (click)="editable = !editable">Edit</button>
+</div>
+} @if (editable) {
+<div>
+  <input
+    placeholder="Edit"
+    [value]="resource.name"
+    #updatedResource
+    (keyup.enter)="
+      updateResource({
+        id: resource.id,
+        name: updatedResource.value,
+      })
+    "
+  />
+</div>
+<div>
+  <button (click)="editable=!editable">Cancel</button>
+</div>
+<div>
+  <button (click)="deleteResource(resource.id)">Delete</button>
+</div>
+}
